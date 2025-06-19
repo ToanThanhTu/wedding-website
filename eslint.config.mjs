@@ -1,14 +1,14 @@
 import {dirname} from 'path'
 import {fileURLToPath} from 'url'
 import {FlatCompat} from '@eslint/eslintrc'
-import {configs as EslintJSConfig} from '@eslint/js'
+import EslintJS from '@eslint/js'
 
 const fileName = fileURLToPath(import.meta.url)
 const currentDirname = dirname(fileName)
 
 const compat = new FlatCompat({
   baseDirectory: currentDirname,
-  recommendedConfig: EslintJSConfig.recommended,
+  recommendedConfig: EslintJS.configs.recommended,
 })
 
 const eslintConfig = [
