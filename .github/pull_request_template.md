@@ -3,16 +3,19 @@ Issue [#](<- REPLACE IT)
 ---
 
 **Description:**
+
 [REPLACE THIS WITH A SHORT DESCRIPTION OF THE MAIN PURPOSE PR]
 
 ---
 
 **Solution:**
+
 [SHORT DESCRIPTION ABOUT THE SOLUTION]
 
 ---
 
 **Changelog:**
+
 [LIST DOWN YOUR CHANGELOG]
 
 ---
@@ -27,4 +30,5 @@ Issue [#](<- REPLACE IT)
 ---
 
 **Test:**
+
 [ADD SCREEN RECORDING OR SCREENSHOT WITH THE RESULT OF THIS PR]
