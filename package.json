@@ -8,6 +8,7 @@
     "format": "prettier --check './**/*.{ts,tsx,js,jsx,json,css,scss,md}'",
     "format:fix": "prettier --write './**/*.{ts,tsx,js,jsx,json,css,scss,md}'",
     "lint": "next lint --no-cache",
+    "prepare": "husky",
     "start": "next start"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
     "eslint-plugin-react": "^7.37.4",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "eslint-plugin-unused-imports": "^4.1.4",
+    "husky": "^9.1.7",
     "lint-staged": "^15.4.3",
     "postcss": "^8",
     "prettier-plugin-tailwindcss": "^0.6.12",
