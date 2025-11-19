@@ -10,5 +10,13 @@ export default function HomeLink() {
     window.scrollTo({top: 0, behavior: 'smooth'})
   }
 
-  return pathname === '/' ? <button onClick={scrollToTop}>Home</button> : <Link href="/">Home</Link>
+  return pathname === '/' ? (
+    <button onClick={scrollToTop} className="text-shadow-nav">
+      Home
+    </button>
+  ) : (
+    <Link href="/" className="text-shadow-nav">
+      Home
+    </Link>
+  )
 }
