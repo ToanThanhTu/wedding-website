@@ -20,6 +20,7 @@
     ],
     "paths": {
       "@components/*": ["./src/components/*"],
+      "@emails/*": ["./src/emails/*"],
       "@fonts/*": ["./src/fonts/*"],
       "@hooks/*": ["./src/hooks/*"],
       "@modules/*": ["./src/modules/*"],

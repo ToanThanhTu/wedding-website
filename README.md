@@ -1,45 +1,156 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with
-[`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Trevor & Catharine Wedding Invitation
+
+A modern, elegant wedding invitation website built with Next.js 16, featuring RSVP form, email
+notifications, and smooth animations.
+
+## Features
+
+- 🎨 Elegant design with custom fonts (Alex Brush, Baskervville)
+- 📱 Fully responsive (mobile & desktop)
+- ✨ Smooth scroll animations with Motion library
+- 📝 RSVP form with validation (Zod + React Hook Form)
+- 📧 Automated email notifications via Resend
+- 🎯 SEO optimized with Next.js App Router
+- ♿ Accessible UI components (Radix UI primitives)
+- 🌙 Dark mode support (CSS variables)
+
+## Tech Stack
+
+- **Framework:** Next.js 16.0.3 (React 19.2.0)
+- **Language:** TypeScript 5.9.3
+- **Styling:** Tailwind CSS 4.1.17
+- **Animations:** Motion 12.23.24
+- **Form:** React Hook Form 7.66.1 + Zod 4.1.12
+- **Email:** Resend 6.5.2 + React Email 1.0.1
+- **UI Components:** Radix UI + shadcn/ui
+- **Package Manager:** Bun
+
+## Prerequisites
+
+- Node.js 18+ or Bun
+- Resend account (for email notifications)
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install Dependencies
 
 ```bash
-npm run dev
+bun install
 # or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Environment Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the
-file.
+Create `.env.local` file:
 
-This project uses
-[`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to
-automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+# Resend API Key (get from https://resend.com/api-keys)
+RESEND_API_KEY=re_your_api_key_here
 
-## Learn More
+# Email to receive RSVP notifications
+WEDDING_EMAIL=your-email@example.com
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Run Development Server
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+bun dev
+# or
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback
-and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000)
 
-## Deploy on Vercel
+### 4. Build for Production
 
-The easiest way to deploy your Next.js app is to use the
-[Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme)
-from the creators of Next.js.
+```bash
+bun run build
+bun start
+```
 
-Check out our
-[Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying)
-for more details.
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── api/rsvp/          # RSVP API endpoint
+│   ├── gallery/           # Gallery page (placeholder)
+│   ├── layout.tsx         # Root layout
+│   ├── page.tsx           # Homepage
+│   └── globals.css        # Global styles
+├── components/
+│   ├── Banner/            # Hero section
+│   ├── Header/            # Navigation
+│   ├── RSVP/              # RSVP section & form
+│   ├── Location/          # When & Where info
+│   ├── Footer/            # Footer section
+│   └── ui/                # Reusable UI components
+├── emails/
+│   └── RSVPEmail.tsx      # Email template
+└── fonts/                 # Custom fonts
+```
+
+## Scripts
+
+```bash
+bun dev          # Start dev server
+bun build        # Build for production
+bun start        # Start production server
+bun lint         # Run ESLint
+bun format       # Check formatting
+bun format:fix   # Fix formatting
+```
+
+## Customization
+
+### Update Wedding Details
+
+Edit in respective components:
+
+- **Names:** `src/components/Banner/Banner.tsx`
+- **Date/Time:** `src/components/Location/Location.tsx`
+- **Venue:** `src/components/Location/Location.tsx`
+
+### Replace Images
+
+Place images in `public/` directory:
+
+- `main_mobile.webp` - Hero banner
+- `when.webp` - When section background
+- `where.webp` - Where section background
+- `leaves-background.jpg` - RSVP section background
+
+### Email Configuration
+
+Update sender in `src/app/api/rsvp/route.ts`:
+
+```ts
+from: 'RSVP <rsvp@yourdomain.com>', // Replace with your verified domain
+```
+
+## Deployment
+
+### Vercel (Recommended)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
+
+1. Push to GitHub
+2. Import project in Vercel
+3. Add environment variables
+4. Deploy
+
+### Docker
+
+```bash
+docker build -t wedding-invitation .
+docker run -p 3000:3000 wedding-invitation
+```
+
+## License
+
+MIT
+
+## Support
+
+For issues or questions, create an issue on GitHub.

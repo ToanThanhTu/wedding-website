@@ -1,1 +1,3 @@
-export {default} from './Banner'
+import Banner from '@components/Banner/Banner'
+
+export {Banner}

@@ -6,6 +6,16 @@ import FlareIcon from '@mui/icons-material/Flare'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import {motion} from 'motion/react'
 
+/**
+ * Hero banner section with couple's names and wedding details.
+ * Features full-screen background image with animated text elements and scroll prompt.
+ *
+ * @component
+ * @example
+ * ```tsx
+ * <Banner />
+ * ```
+ */
 export default function Banner() {
   return (
     <section className="relative flex h-screen flex-col items-center justify-center">
@@ -13,10 +23,10 @@ export default function Banner() {
         src="/main_mobile.webp"
         alt="Wedding backdrop"
         fill
-        className="object-cover"
+        className="rounded-b-lg object-cover object-left"
         priority
       />
-      <div className="absolute inset-0 bg-black/40" />
+      <div className="absolute inset-0 rounded-b-lg bg-black/40" />
       <div className="relative z-10 flex flex-col items-center gap-0">
         <motion.h1
           className={`${alexBrush.className} text-5xl text-white`}

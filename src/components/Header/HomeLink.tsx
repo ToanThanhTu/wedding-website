@@ -3,6 +3,16 @@
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 
+/**
+ * Smart home navigation link that scrolls to top if on homepage,
+ * or navigates to homepage if on other pages.
+ *
+ * @component
+ * @example
+ * ```tsx
+ * <HomeLink />
+ * ```
+ */
 export default function HomeLink() {
   const pathname = usePathname()
 
@@ -11,11 +21,11 @@ export default function HomeLink() {
   }
 
   return pathname === '/' ? (
-    <button onClick={scrollToTop} className="text-shadow-nav">
+    <button onClick={scrollToTop} className="text-shadow-nav text-lg">
       Home
     </button>
   ) : (
-    <Link href="/" className="text-shadow-nav">
+    <Link href="/" className="text-shadow-nav text-lg">
       Home
     </Link>
   )

@@ -6,6 +6,16 @@ import {motion, useMotionValueEvent, useScroll} from 'motion/react'
 import Link from 'next/link'
 import {useState} from 'react'
 
+/**
+ * Sticky navigation header that hides on scroll down and appears on scroll up.
+ * Adds blur background effect after scrolling past threshold.
+ *
+ * @component
+ * @example
+ * ```tsx
+ * <Header />
+ * ```
+ */
 export default function Header() {
   const {scrollY} = useScroll()
   const [hidden, setHidden] = useState(false)
@@ -41,7 +51,7 @@ export default function Header() {
       </Link>
 
       <nav>
-        <ul className={cn('text-shadow-nav flex gap-2 font-semibold text-white')}>
+        <ul className={cn('text-shadow-nav flex gap-2 text-lg font-semibold text-white')}>
           <li>
             <HomeLink />
           </li>
