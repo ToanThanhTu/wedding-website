@@ -1,3 +1,4 @@
-import RSVP from '@components/RSVP/RSVP'
+import RSVPMobile from '@components/RSVP/RSVPMobile'
+import RSVPDesktop from '@components/RSVP/RSVPDesktop'
 
-export {RSVP}
+export {RSVPMobile, RSVPDesktop}

@@ -4,6 +4,7 @@ import alexBrush from '@fonts/alexBrush'
 import Link from 'next/link'
 import FlareIcon from '@mui/icons-material/Flare'
 import {motion} from 'motion/react'
+import {cn} from '@components/lib/utils'
 
 /**
  * Footer section with thank you message, gallery link, and copyright.
@@ -34,7 +35,7 @@ export default function Footer() {
 
         {/* Thank you message */}
         <motion.h2
-          className={`${alexBrush.className} text-center text-4xl`}
+          className={cn(`${alexBrush.className} text-center text-4xl`, 'md:text-5xl')}
           initial={{opacity: 0, y: -20}}
           whileInView={{opacity: 1, y: 0}}
           viewport={{once: true, amount: 0.3}}
@@ -44,7 +45,7 @@ export default function Footer() {
         </motion.h2>
 
         <motion.p
-          className="text-center text-sm text-white/80"
+          className={cn('text-center text-sm text-white/80', 'md:text-base')}
           initial={{opacity: 0}}
           whileInView={{opacity: 1}}
           viewport={{once: true, amount: 0.3}}
@@ -62,7 +63,10 @@ export default function Footer() {
         >
           <Link
             href="/gallery"
-            className="text-sm underline decoration-white/50 underline-offset-4 transition-colors hover:text-white/70"
+            className={cn(
+              'text-sm underline decoration-white/50 underline-offset-4 transition-colors hover:text-white/70',
+              'md:text-base',
+            )}
           >
             View Our Gallery
           </Link>
@@ -70,7 +74,7 @@ export default function Footer() {
 
         {/* Copyright */}
         <motion.p
-          className="mt-4 text-xs text-white/50"
+          className={cn('mt-4 text-xs text-white/50', 'md:text-sm')}
           initial={{opacity: 0}}
           whileInView={{opacity: 1}}
           viewport={{once: true, amount: 0.3}}

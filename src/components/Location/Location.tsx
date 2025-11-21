@@ -86,6 +86,41 @@ export default function Location() {
           </motion.div>
         </div>
       </article>
+
+      {/* Eat Article */}
+      <article className="relative flex h-[50vh] flex-col items-center justify-center bg-emerald-950">
+        <Image
+          src="/feast.webp"
+          alt="Feast - lunch venue"
+          fill
+          className="rounded-b-lg object-cover"
+        />
+        <div className="absolute inset-0 rounded-b-lg bg-black/40" />
+
+        <div className="relative z-10 flex flex-col items-center gap-4 text-white">
+          <motion.h2
+            className={`${alexBrush.className} text-5xl`}
+            initial={{opacity: 0, y: -30}}
+            whileInView={{opacity: 1, y: 0}}
+            viewport={{once: true, amount: 0.3}}
+            transition={{duration: 0.8, ease: 'easeOut'}}
+          >
+            Feast
+          </motion.h2>
+
+          <motion.div
+            className="mx-6 flex flex-col items-center gap-2 text-center"
+            initial={{opacity: 0, y: 30}}
+            whileInView={{opacity: 1, y: 0}}
+            viewport={{once: true, amount: 0.3}}
+            transition={{duration: 0.8, ease: 'easeOut', delay: 0.2}}
+          >
+            <p className="text-xl font-semibold">Jordon's Seafood</p>
+            <p className="text-lg">King Street Wharf Darling Harbour, shop 6/32 The Promenade</p>
+            <p className="text-sm">Sydney, NSW 2000</p>
+          </motion.div>
+        </div>
+      </article>
     </section>
   )
 }

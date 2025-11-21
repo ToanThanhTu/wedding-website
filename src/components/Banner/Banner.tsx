@@ -5,6 +5,7 @@ import Image from 'next/image'
 import FlareIcon from '@mui/icons-material/Flare'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import {motion} from 'motion/react'
+import {cn} from '@components/lib/utils'
 
 /**
  * Hero banner section with couple's names and wedding details.
@@ -23,13 +24,22 @@ export default function Banner() {
         src="/main_mobile.webp"
         alt="Wedding backdrop"
         fill
-        className="rounded-b-lg object-cover object-left"
+        className={cn('rounded-b-lg object-cover object-left', 'lg:hidden')}
         priority
       />
+      <Image
+        src="/main_desktop.webp"
+        alt="Wedding backdrop"
+        fill
+        className={cn('hidden rounded-b-lg object-cover object-left', 'lg:block')}
+        priority
+      />
+
       <div className="absolute inset-0 rounded-b-lg bg-black/40" />
+
       <div className="relative z-10 flex flex-col items-center gap-0">
         <motion.h1
-          className={`${alexBrush.className} text-5xl text-white`}
+          className={cn(`${alexBrush.className} text-5xl text-white`, 'md:text-6xl')}
           initial={{opacity: 0, y: -50}}
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.8, ease: 'easeOut'}}
@@ -62,7 +72,7 @@ export default function Banner() {
         </div>
 
         <motion.p
-          className="mt-4 text-center text-white"
+          className={cn('mt-4 text-center text-white', 'md:text-lg')}
           initial={{opacity: 0, y: 50}}
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.8, ease: 'easeOut'}}
@@ -72,7 +82,7 @@ export default function Banner() {
       </div>
 
       <motion.button
-        className="absolute bottom-8 z-10 flex flex-col items-center text-white transition-opacity hover:opacity-70"
+        className="absolute bottom-16 z-10 flex flex-col items-center text-white transition-opacity hover:opacity-70"
         initial={{opacity: 0, y: -20}}
         animate={{opacity: 1, y: 0}}
         transition={{duration: 0.8, ease: 'easeOut', delay: 0.8}}
@@ -83,7 +93,7 @@ export default function Banner() {
           })
         }}
       >
-        <span className="mb-1 text-sm tracking-wider uppercase">RSVP</span>
+        <span className="mb-1 text-sm tracking-wider uppercase">Join us</span>
         <KeyboardArrowDownIcon fontSize="large" />
       </motion.button>
     </section>

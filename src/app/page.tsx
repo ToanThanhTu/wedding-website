@@ -1,5 +1,5 @@
 import {Banner} from '@components/Banner'
-import {RSVP} from '@components/RSVP'
+import {RSVPMobile, RSVPDesktop} from '@components/RSVP'
 import {Location} from '@components/Location'
 import {Footer} from '@components/Footer'
 
@@ -7,7 +7,15 @@ export default function Home() {
   return (
     <main>
       <Banner />
-      <RSVP />
+
+      <div className="lg:hidden">
+        <RSVPMobile />
+      </div>
+
+      <div className="hidden lg:block">
+        <RSVPDesktop />
+      </div>
+
       <Location />
       <Footer />
     </main>

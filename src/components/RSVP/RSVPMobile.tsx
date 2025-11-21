@@ -1,5 +1,6 @@
 'use client'
 
+import {cn} from '@components/lib/utils'
 import RSVPForm from '@components/RSVP/Form'
 import alexBrush from '@fonts/alexBrush'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
@@ -12,17 +13,22 @@ import {motion} from 'motion/react'
  * @component
  * @example
  * ```tsx
- * <RSVP />
+ * <RSVPMobile />
  * ```
  */
-export default function RSVP() {
+export default function RSVPMobile() {
   return (
-    <section className="relative flex min-h-screen flex-col justify-between gap-6 bg-[url('/leaves-background.jpg')] bg-cover bg-center bg-no-repeat py-20 md:bg-contain">
-      <div className="absolute inset-0 bg-white/70" />
+    <section
+      className={cn(
+        "relative flex min-h-screen flex-col items-center justify-center gap-16 bg-[url('/leaves-background-home.webp')] bg-cover bg-center bg-no-repeat py-20",
+        'md:py-28',
+      )}
+    >
+      <div className="absolute inset-0 bg-black/5" />
 
-      <div className="relative z-10 mx-6 flex flex-col gap-12">
+      <div className={cn('relative z-10 mx-6 flex flex-col gap-12', 'md:gap-20')}>
         <motion.h2
-          className={`${alexBrush.className} text-center text-4xl`}
+          className={cn(`${alexBrush.className} text-center text-4xl`, 'md:text-6xl')}
           initial={{opacity: 0, y: -30}}
           whileInView={{opacity: 1, y: 0}}
           viewport={{once: true, amount: 0.3}}
