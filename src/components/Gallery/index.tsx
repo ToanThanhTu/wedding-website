@@ -1,3 +1,4 @@
 import Gallery from '@components/Gallery/Gallery'
+import GalleryBanner from '@components/Gallery/Banner'
 
-export default Gallery
+export {Gallery, GalleryBanner}

@@ -1,9 +1,10 @@
 'use client'
 
-import HomeLink from '@components/Header/HomeLink'
+import HeaderDesktop from '@components/Header/HeaderDesktop'
+import HeaderMobile from '@components/Header/HeaderMobile'
 import {cn} from '@components/lib/utils'
+import {useMediaQuery} from '@hooks/useMediaQuery'
 import {motion, useMotionValueEvent, useScroll} from 'motion/react'
-import Link from 'next/link'
 import {useState} from 'react'
 
 /**
@@ -20,6 +21,7 @@ export default function Header() {
   const {scrollY} = useScroll()
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const isMd = useMediaQuery('md')
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const previous = scrollY.getPrevious() ?? 0
@@ -46,21 +48,7 @@ export default function Header() {
         scrolled && 'bg-white/10 backdrop-blur-sm',
       )}
     >
-      <Link href="/" className={cn('hidden')}>
-        Trevor & Catharine
-      </Link>
-
-      <nav>
-        <ul className={cn('text-shadow-nav flex gap-2 text-lg font-semibold text-white')}>
-          <li>
-            <HomeLink />
-          </li>
-          <div>|</div>
-          <li>
-            <Link href="/gallery">Gallery</Link>
-          </li>
-        </ul>
-      </nav>
+      {isMd ? <HeaderDesktop /> : <HeaderMobile />}
     </motion.header>
   )
 }

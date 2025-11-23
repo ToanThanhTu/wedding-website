@@ -23,7 +23,7 @@ export default function Location() {
           src="/when.webp"
           alt="When - Wedding date and time"
           fill
-          className="rounded-t-lg object-cover"
+          className="rounded-t-lg object-cover object-bottom"
         />
         <div className="absolute inset-0 rounded-t-lg bg-black/40" />
 
@@ -58,7 +58,7 @@ export default function Location() {
           src="/where.webp"
           alt="Where - Wedding venue location"
           fill
-          className="rounded-b-lg object-cover"
+          className="rounded-b-lg object-cover object-bottom"
         />
         <div className="absolute inset-0 rounded-b-lg bg-black/40" />
 

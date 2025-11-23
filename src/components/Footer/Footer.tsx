@@ -5,6 +5,7 @@ import Link from 'next/link'
 import FlareIcon from '@mui/icons-material/Flare'
 import {motion} from 'motion/react'
 import {cn} from '@components/lib/utils'
+import {usePathname} from 'next/navigation'
 
 /**
  * Footer section with thank you message, gallery link, and copyright.
@@ -17,6 +18,8 @@ import {cn} from '@components/lib/utils'
  * ```
  */
 export default function Footer() {
+  const pathname = usePathname()
+
   return (
     <footer className="bg-emerald-950 text-white">
       <div className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 px-6">
@@ -61,15 +64,27 @@ export default function Footer() {
           viewport={{once: true, amount: 0.3}}
           transition={{duration: 0.8, ease: 'easeOut', delay: 0.6}}
         >
-          <Link
-            href="/gallery"
-            className={cn(
-              'text-sm underline decoration-white/50 underline-offset-4 transition-colors hover:text-white/70',
-              'md:text-base',
-            )}
-          >
-            View Our Gallery
-          </Link>
+          {pathname === '/gallery' ? (
+            <Link
+              href="/gallery"
+              className={cn(
+                'text-sm underline decoration-white/50 underline-offset-4 transition-colors hover:text-white/70',
+                'md:text-base',
+              )}
+            >
+              Back to Invitation
+            </Link>
+          ) : (
+            <Link
+              href="/gallery"
+              className={cn(
+                'text-sm underline decoration-white/50 underline-offset-4 transition-colors hover:text-white/70',
+                'md:text-base',
+              )}
+            >
+              View Our Gallery
+            </Link>
+          )}
         </motion.div>
 
         {/* Copyright */}
