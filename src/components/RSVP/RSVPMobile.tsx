@@ -26,16 +26,16 @@ export default function RSVPMobile() {
     >
       <div className="absolute inset-0 bg-black/5" />
 
-      <div className={cn('relative z-10 mx-6 flex flex-col gap-12', 'md:gap-20')}>
-        <motion.h2
-          className={cn(`${alexBrush.className} text-center text-4xl`, 'md:text-6xl')}
+      <div className={cn('relative z-10 mx-6 flex flex-col gap-4', 'md:gap-6')}>
+        <motion.div
+          className="w-full rounded-lg bg-white px-6 py-4 shadow-sm outline-1 outline-gray-200"
           initial={{opacity: 0, y: -30}}
           whileInView={{opacity: 1, y: 0}}
           viewport={{once: true, amount: 0.3}}
           transition={{duration: 0.8, ease: 'easeOut'}}
         >
-          Celebrate Our Special Day
-        </motion.h2>
+          <h2 className={cn(`${alexBrush.className} text-3xl`)}>Celebrate Our Special Day</h2>
+        </motion.div>
 
         <motion.div
           initial={{opacity: 0, y: 30}}
