@@ -134,6 +134,13 @@
   }
 }
 
+/* iOS optimization for smooth scroll snap */
+@supports (-webkit-overflow-scrolling: touch) {
+  .snap-y {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 /* stylelint-disable-next-line at-rule-no-unknown */
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);

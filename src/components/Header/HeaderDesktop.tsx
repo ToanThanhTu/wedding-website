@@ -30,16 +30,35 @@ export default function HeaderDesktop() {
       <nav>
         <ul
           className={cn(
-            'flex gap-6 text-xl font-semibold',
+            'flex gap-6 text-lg font-semibold',
             pathname === '/' && 'text-shadow-nav text-white',
             pathname === '/gallery' && 'text-black',
           )}
         >
           <li>
-            <Link href="/">Home</Link>
+            <Link href="/" className="hover:text-primary transition-colors">
+              Home
+            </Link>
           </li>
           <li>
-            <Link href="/gallery">Gallery</Link>
+            <Link href="/#about-us" className="hover:text-primary transition-colors">
+              About Us
+            </Link>
+          </li>
+          <li>
+            <Link href="/#location" className="hover:text-primary transition-colors">
+              The Event
+            </Link>
+          </li>
+          <li>
+            <Link href="/#rsvp" className="hover:text-primary transition-colors">
+              RSVP
+            </Link>
+          </li>
+          <li>
+            <Link href="/gallery" className="hover:text-primary transition-colors">
+              Gallery
+            </Link>
           </li>
         </ul>
       </nav>

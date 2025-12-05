@@ -2,22 +2,36 @@ import {Banner} from '@components/Banner'
 import {RSVPMobile, RSVPDesktop} from '@components/RSVP'
 import {Location} from '@components/Location'
 import {Footer} from '@components/Footer'
+import {AboutUs} from '@components/AboutUs'
 
 export default function Home() {
   return (
-    <main>
-      <Banner />
+    <main className="h-screen snap-y snap-mandatory overflow-y-scroll scroll-smooth">
+      <section id="home" className="h-screen snap-start">
+        <Banner />
+      </section>
 
-      <div className="lg:hidden">
-        <RSVPMobile />
-      </div>
+      <section id="about-us" className="h-screen snap-start">
+        <AboutUs />
+      </section>
 
-      <div className="hidden lg:block">
-        <RSVPDesktop />
-      </div>
+      <section id="location" className="h-screen snap-start">
+        <Location />
+      </section>
 
-      <Location />
-      <Footer />
+      <section id="rsvp" className="h-screen snap-start">
+        <div className="lg:hidden">
+          <RSVPMobile />
+        </div>
+
+        <div className="hidden lg:block">
+          <RSVPDesktop />
+        </div>
+      </section>
+
+      <section id="footer" className="h-screen snap-start">
+        <Footer />
+      </section>
     </main>
   )
 }

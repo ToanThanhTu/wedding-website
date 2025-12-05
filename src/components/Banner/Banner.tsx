@@ -24,27 +24,39 @@ export default function Banner() {
         src="/main_mobile.webp"
         alt="Wedding backdrop"
         fill
-        className={cn('rounded-b-lg object-cover object-left', 'lg:hidden')}
+        className={cn('object-cover object-left', 'lg:hidden')}
         priority
       />
       <Image
         src="/main_desktop.webp"
         alt="Wedding backdrop"
         fill
-        className={cn('hidden rounded-b-lg object-cover object-left', 'lg:block')}
+        className={cn('hidden object-cover object-left', 'lg:block')}
         priority
       />
 
-      <div className="absolute inset-0 rounded-b-lg bg-black/40" />
+      <div className="absolute inset-0 bg-black/40" />
 
-      <div className="relative z-10 flex flex-col items-center gap-0">
+      <div className="relative z-10 flex flex-col items-center gap-4">
+        <motion.p
+          className={cn(
+            'mx-6 mb-4 text-center text-sm tracking-[0.2em] text-white/90 uppercase',
+            'md:mb-6 md:text-base md:tracking-[0.25em]',
+          )}
+          initial={{opacity: 0, y: -30}}
+          animate={{opacity: 1, y: 0}}
+          transition={{duration: 0.8, ease: 'easeOut', delay: 0.2}}
+        >
+          We invite you to the wedding of
+        </motion.p>
+
         <motion.h1
-          className={cn(`${alexBrush.className} text-5xl text-white`, 'md:text-6xl')}
+          className={cn(`${alexBrush.className} text-center text-5xl text-white`, 'md:text-6xl')}
           initial={{opacity: 0, y: -50}}
           animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.8, ease: 'easeOut'}}
+          transition={{duration: 0.8, ease: 'easeOut', delay: 0.4}}
         >
-          Trevor & Catharine
+          Thanh Toan & Catharine
         </motion.h1>
 
         <div className="flex items-center justify-center gap-4">
@@ -52,13 +64,13 @@ export default function Banner() {
             className="h-0.5 bg-white"
             initial={{width: 0}}
             animate={{width: 100}}
-            transition={{duration: 0.8, ease: 'easeOut', delay: 0.3}}
+            transition={{duration: 0.8, ease: 'easeOut', delay: 0.6}}
           />
 
           <motion.div
             initial={{opacity: 0}}
             animate={{opacity: 1}}
-            transition={{duration: 0.8, ease: 'easeOut'}}
+            transition={{duration: 0.8, ease: 'easeOut', delay: 0.6}}
           >
             <FlareIcon className="mx-auto text-white" fontSize="large" />
           </motion.div>
@@ -67,35 +79,30 @@ export default function Banner() {
             className="h-0.5 bg-white"
             initial={{width: 0}}
             animate={{width: 100}}
-            transition={{duration: 0.8, ease: 'easeOut', delay: 0.3}}
+            transition={{duration: 0.8, ease: 'easeOut', delay: 0.6}}
           />
         </div>
 
         <motion.p
-          className={cn('mt-4 text-center text-white', 'md:text-lg')}
+          className={cn('text-center text-white', 'md:text-lg')}
           initial={{opacity: 0, y: 50}}
           animate={{opacity: 1, y: 0}}
-          transition={{duration: 0.8, ease: 'easeOut'}}
+          transition={{duration: 0.8, ease: 'easeOut', delay: 0.8}}
         >
-          29th November 2025 | Pyrmont Wharf 10
+          29th November 2025
         </motion.p>
       </div>
 
-      <motion.button
+      <motion.a
+        href="#about-us"
         className="absolute bottom-16 z-10 flex flex-col items-center text-white transition-opacity hover:opacity-70"
         initial={{opacity: 0, y: -20}}
         animate={{opacity: 1, y: 0}}
-        transition={{duration: 0.8, ease: 'easeOut', delay: 0.8}}
-        onClick={() => {
-          window.scrollTo({
-            top: window.innerHeight,
-            behavior: 'smooth',
-          })
-        }}
+        transition={{duration: 0.8, ease: 'easeOut', delay: 1.0}}
       >
         <span className="mb-1 text-sm tracking-wider uppercase">Join us</span>
         <KeyboardArrowDownIcon fontSize="large" />
-      </motion.button>
+      </motion.a>
     </section>
   )
 }
