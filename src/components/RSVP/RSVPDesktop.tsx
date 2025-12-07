@@ -2,7 +2,6 @@
 
 import {cn} from '@components/lib/utils'
 import {motion} from 'motion/react'
-import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import RSVPForm from '@components/RSVP/Form'
 import Image from 'next/image'
 import alexBrush from '@fonts/alexBrush'
@@ -40,23 +39,19 @@ const viewportConfig = {
 
 export default function RSVPDesktop() {
   return (
-    <section
-      className={cn(
-        "relative flex min-h-screen flex-col items-center justify-center gap-16 bg-[url('/leaves-background-home.webp')] bg-cover bg-center bg-no-repeat py-28",
-      )}
-    >
+    <section className="relative flex min-h-screen flex-col items-center justify-center gap-16 bg-[url('/rsvp/leaves-background-home.webp')] bg-cover bg-center bg-no-repeat py-28">
       <div className={cn('flex max-w-4xl gap-6', 'xl:max-w-5xl', '2xl:max-w-6xl')}>
         {/* Left side */}
         <div className="flex flex-2 flex-col gap-6">
           {/* Header - slides down from top */}
           <motion.div
-            className="w-full rounded-lg bg-white px-6 py-4 shadow-md"
+            className="w-full rounded-lg bg-white/20 px-6 py-4 backdrop-blur-sm"
             initial={slideFromDirection('up', 30).initial}
             whileInView={slideFromDirection('up', 30).animate}
             viewport={viewportConfig}
             transition={createTransition(0)}
           >
-            <h2 className={cn(`${alexBrush.className} text-5xl`)}>Celebrate Our Special Day</h2>
+            <h2 className={`${alexBrush.className} text-5xl`}>Celebrate Our Special Day</h2>
           </motion.div>
 
           <div className="flex gap-6">
@@ -69,7 +64,7 @@ export default function RSVPDesktop() {
               transition={createTransition(0.2)}
             >
               <Image
-                src="/rsvp-1.webp"
+                src="/rsvp/rsvp-1.webp"
                 alt="When"
                 width={500}
                 height={750}
@@ -97,7 +92,7 @@ export default function RSVPDesktop() {
             transition={createTransition(0.6)}
           >
             <Image
-              src="/rsvp-4.webp"
+              src="/rsvp/rsvp-4.webp"
               alt="When"
               width={750}
               height={500}
@@ -117,7 +112,7 @@ export default function RSVPDesktop() {
             transition={createTransition(0.3)}
           >
             <Image
-              src="/rsvp-2.webp"
+              src="/rsvp/rsvp-2.webp"
               alt="When"
               width={500}
               height={750}
@@ -134,7 +129,7 @@ export default function RSVPDesktop() {
             transition={createTransition(0.5)}
           >
             <Image
-              src="/rsvp-3.webp"
+              src="/rsvp/rsvp-3.webp"
               alt="When"
               width={500}
               height={750}
@@ -143,23 +138,6 @@ export default function RSVPDesktop() {
           </motion.div>
         </div>
       </div>
-
-      <motion.button
-        className="relative z-10 flex flex-col items-center transition-opacity hover:opacity-70"
-        initial={{opacity: 0, y: -20}}
-        whileInView={{opacity: 1, y: 0}}
-        viewport={{once: true, amount: 0.3}}
-        transition={{duration: 0.8, ease: 'easeOut', delay: 1}}
-        onClick={() => {
-          const nextSection = document.querySelector('#location')
-          if (nextSection) {
-            nextSection.scrollIntoView({behavior: 'smooth'})
-          }
-        }}
-      >
-        <span className="mb-1 tracking-wider">Location</span>
-        <KeyboardArrowDownIcon fontSize="large" />
-      </motion.button>
     </section>
   )
 }

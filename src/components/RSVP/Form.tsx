@@ -12,21 +12,16 @@ import {
   CardHeader,
   CardTitle,
 } from '@components/ui/card'
-import {Field, FieldError, FieldGroup, FieldLabel} from '@components/ui/field'
-import {Input} from '@components/ui/input'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@components/ui/dropdown-menu'
+import {Field, FieldError, FieldGroup} from '@components/ui/field'
+import {cn} from '@components/lib/utils'
 import {Button} from '@components/ui/button'
-import {Textarea} from '@components/ui/textarea'
+import {FloatingInput} from '@components/ui/floating-input'
+import {FloatingTextarea} from '@components/ui/floating-textarea'
 
 /** RSVP form validation schema */
 const formSchema = z.object({
   name: z.string().min(1, 'Please enter your name'),
-  guests: z.number().min(0).max(10).optional(),
+  guests: z.string().optional(),
   attending: z.enum(['yes', 'no'], {
     error: 'Please select an option',
   }),
@@ -52,7 +47,7 @@ export default function RSVPForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      guests: 0,
+      guests: '',
       attending: 'no',
       notes: '',
     },
@@ -63,12 +58,18 @@ export default function RSVPForm() {
     setSubmitStatus('idle')
 
     try {
+      // Convert guests string to number for API
+      const submitData = {
+        ...data,
+        guests: data.guests ? parseInt(data.guests, 10) : 0,
+      }
+
       const response = await fetch('/api/rsvp', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(submitData),
       })
 
       if (!response.ok) {
@@ -78,12 +79,19 @@ export default function RSVPForm() {
       setSubmitStatus('success')
       form.reset()
 
+      // Scroll to gallery teaser section after short delay
+      setTimeout(() => {
+        const gallerySection = document.querySelector('#gallery-teaser')
+        if (gallerySection) {
+          gallerySection.scrollIntoView({behavior: 'smooth'})
+        }
+      }, 1500)
+
       // Reset success message after 5 seconds
       setTimeout(() => {
         setSubmitStatus('idle')
       }, 5000)
-    } catch (error) {
-      console.error('Error submitting RSVP:', error)
+    } catch {
       setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)
@@ -91,7 +99,7 @@ export default function RSVPForm() {
   }
 
   return (
-    <Card className="mx-auto w-full max-w-[440px]">
+    <Card className="mx-auto w-full max-w-[440px] bg-white/20 backdrop-blur-sm">
       <CardHeader>
         <CardTitle>RSVP</CardTitle>
         <CardDescription>
@@ -106,12 +114,11 @@ export default function RSVPForm() {
               control={form.control}
               render={({field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-name">Name</FieldLabel>
-                  <Input
+                  <FloatingInput
                     {...field}
                     id="form-name"
+                    label="Full Name"
                     aria-invalid={fieldState.invalid}
-                    placeholder="Foo Bar"
                   />
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                 </Field>
@@ -123,14 +130,12 @@ export default function RSVPForm() {
               control={form.control}
               render={({field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-guests">No. of Guests</FieldLabel>
-                  <Input
+                  <FloatingInput
                     {...field}
                     id="form-guests"
                     type="number"
+                    label="No. of Guests"
                     aria-invalid={fieldState.invalid}
-                    placeholder="0"
-                    onChange={(e) => field.onChange(e.target.value ? Number(e.target.value) : 0)}
                   />
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                 </Field>
@@ -142,23 +147,34 @@ export default function RSVPForm() {
               control={form.control}
               render={({field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <div className="flex gap-4">
-                    <FieldLabel htmlFor="form-attending">Attending</FieldLabel>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="outline" className="bg-white text-black">
-                          {field.value.charAt(0).toUpperCase() + field.value.slice(1)}
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="start">
-                        <DropdownMenuItem onClick={() => field.onChange('yes')}>
-                          Yes
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => field.onChange('no')}>No</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className={cn(
+                        'flex-1 transition-colors',
+                        field.value === 'yes'
+                          ? 'bg-emerald-900 text-white hover:bg-emerald-800'
+                          : 'bg-white text-black hover:bg-gray-100',
+                      )}
+                      onClick={() => field.onChange('yes')}
+                    >
+                      Attending
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className={cn(
+                        'flex-1 transition-colors',
+                        field.value === 'no'
+                          ? 'bg-emerald-900 text-white hover:bg-emerald-800'
+                          : 'bg-white text-black hover:bg-gray-100',
+                      )}
+                      onClick={() => field.onChange('no')}
+                    >
+                      Not Attending
+                    </Button>
                   </div>
-
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                 </Field>
               )}
@@ -169,13 +185,11 @@ export default function RSVPForm() {
               control={form.control}
               render={({field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="form-notes">Notes</FieldLabel>
-                  <Textarea
+                  <FloatingTextarea
                     {...field}
                     id="form-notes"
+                    label="Notes or wishes (optional)"
                     aria-invalid={fieldState.invalid}
-                    placeholder="Any notes for us?"
-                    className="h-24"
                   />
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                 </Field>

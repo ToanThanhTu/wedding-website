@@ -21,14 +21,14 @@ export default function Banner() {
   return (
     <section className="relative flex h-screen flex-col items-center justify-center">
       <Image
-        src="/main_mobile.webp"
+        src="/banner/main_mobile.webp"
         alt="Wedding backdrop"
         fill
         className={cn('object-cover object-left', 'lg:hidden')}
         priority
       />
       <Image
-        src="/main_desktop.webp"
+        src="/banner/main_desktop.webp"
         alt="Wedding backdrop"
         fill
         className={cn('hidden object-cover object-left', 'lg:block')}
@@ -89,7 +89,7 @@ export default function Banner() {
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.8, ease: 'easeOut', delay: 0.8}}
         >
-          29th November 2025
+          29th December 2025
         </motion.p>
       </div>
 

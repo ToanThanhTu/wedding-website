@@ -20,7 +20,7 @@ export default function Location() {
       {/* When Article */}
       <article className="relative flex h-[50vh] flex-col items-center justify-center">
         <Image
-          src="/when.webp"
+          src="/location/when.webp"
           alt="When - Wedding date and time"
           fill
           className="object-cover object-bottom"
@@ -55,7 +55,7 @@ export default function Location() {
       {/* Where Article */}
       <article className="relative flex h-[50vh] flex-col items-center justify-center bg-emerald-950">
         <Image
-          src="/where.webp"
+          src="/location/where.webp"
           alt="Where - Wedding venue location"
           fill
           className="object-cover object-bottom"
