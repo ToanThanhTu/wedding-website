@@ -1,6 +1,6 @@
 'use client'
 
-import {useState} from 'react'
+import {useState, Suspense} from 'react'
 import {useSearchParams} from 'next/navigation'
 import * as z from 'zod'
 import {zodResolver} from '@hookform/resolvers/zod'
@@ -31,17 +31,9 @@ const formSchema = z.object({
 })
 
 /**
- * RSVP form component with validation and API submission.
- * Collects attendance status, number of guests, and optional notes.
- * Sends data to `/api/rsvp` endpoint and displays success/error feedback.
- *
- * @component
- * @example
- * ```tsx
- * <RSVPForm />
- * ```
+ * Inner form component that uses useSearchParams.
  */
-export default function RSVPForm() {
+function RSVPFormInner() {
   const searchParams = useSearchParams()
   const fullName = searchParams.get('guest') || 'Honored Guest'
 
@@ -262,6 +254,52 @@ export default function RSVPForm() {
           </Field>
         </div>
       </CardFooter>
+    </Card>
+  )
+}
+
+/**
+ * RSVP form component with validation and API submission.
+ * Collects attendance status, number of guests, and optional notes.
+ * Sends data to `/api/rsvp` endpoint and displays success/error feedback.
+ * Wrapped in Suspense to support static generation.
+ *
+ * @component
+ * @example
+ * ```tsx
+ * <RSVPForm />
+ * ```
+ */
+export default function RSVPForm() {
+  return (
+    <Suspense fallback={<RSVPFormLoading />}>
+      <RSVPFormInner />
+    </Suspense>
+  )
+}
+
+/**
+ * Loading skeleton for RSVP form.
+ */
+function RSVPFormLoading() {
+  return (
+    <Card className="mx-auto w-full max-w-[440px] bg-white/20 backdrop-blur-sm">
+      <CardHeader>
+        <CardTitle>RSVP</CardTitle>
+        <CardDescription>
+          Please let us know if you will be attending our special day.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="animate-pulse space-y-4">
+          <div className="h-12 rounded bg-white/20" />
+          <div className="flex gap-2">
+            <div className="h-10 flex-1 rounded bg-white/20" />
+            <div className="h-10 flex-1 rounded bg-white/20" />
+          </div>
+          <div className="h-24 rounded bg-white/20" />
+        </div>
+      </CardContent>
     </Card>
   )
 }

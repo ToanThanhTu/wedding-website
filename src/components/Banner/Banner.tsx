@@ -8,6 +8,16 @@ import {motion} from 'motion/react'
 import {cn} from '@components/lib/utils'
 import QueryLink from '@components/ui/QueryLink'
 import {useSearchParams} from 'next/navigation'
+import {Suspense} from 'react'
+
+/**
+ * Inner component that reads search params for guest name.
+ */
+function GuestName() {
+  const searchParams = useSearchParams()
+  const guestName = searchParams.get('guest') || 'Honored Guest'
+  return <>{guestName}</>
+}
 
 /**
  * Hero banner section with couple's names and wedding details.
@@ -20,9 +30,6 @@ import {useSearchParams} from 'next/navigation'
  * ```
  */
 export default function Banner() {
-  const searchParams = useSearchParams()
-  const guestName = searchParams.get('guest') || 'Honored Guest'
-
   return (
     <section className="relative flex h-screen flex-col items-center justify-center">
       <Image
@@ -106,7 +113,11 @@ export default function Banner() {
           transition={{duration: 0.8, ease: 'easeOut', delay: 1.0}}
         >
           <p className="text-center text-sm tracking-wider text-white/80 uppercase">Dear</p>
-          <p className={cn('text-center text-2xl text-white', 'md:text-4xl')}>{guestName}</p>
+          <p className={cn('text-center text-2xl text-white', 'md:text-4xl')}>
+            <Suspense fallback="Honored Guest">
+              <GuestName />
+            </Suspense>
+          </p>
         </motion.div>
       </div>
 

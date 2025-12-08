@@ -2,15 +2,14 @@
 
 import Link from 'next/link'
 import {useSearchParams} from 'next/navigation'
-import {ComponentProps} from 'react'
+import {ComponentProps, Suspense} from 'react'
 
 type QueryLinkProps = ComponentProps<typeof Link>
 
 /**
- * Link component that preserves the `guest` query parameter across navigation.
- * Use this instead of Next.js Link for internal navigation to maintain guest context.
+ * Inner component that reads search params and builds the URL with guest parameter.
  */
-export default function QueryLink({href, ...props}: QueryLinkProps) {
+function QueryLinkInner({href, ...props}: QueryLinkProps) {
   const searchParams = useSearchParams()
   const guest = searchParams.get('guest')
 
@@ -36,4 +35,17 @@ export default function QueryLink({href, ...props}: QueryLinkProps) {
   }
 
   return <Link href={url} {...props} />
+}
+
+/**
+ * Link component that preserves the `guest` query parameter across navigation.
+ * Use this instead of Next.js Link for internal navigation to maintain guest context.
+ * Wrapped in Suspense to support static generation.
+ */
+export default function QueryLink(props: QueryLinkProps) {
+  return (
+    <Suspense fallback={<Link {...props} />}>
+      <QueryLinkInner {...props} />
+    </Suspense>
+  )
 }
