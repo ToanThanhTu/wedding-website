@@ -1,9 +1,25 @@
 'use client'
 
 import {motion} from 'motion/react'
-import Link from 'next/link'
+import QueryLink from '@components/ui/QueryLink'
 import alexBrush from '@fonts/alexBrush'
 import {cn} from '@components/lib/utils'
+
+// Deterministic particle positions to avoid hydration mismatch
+const particles = [
+  {left: 25, top: 30, duration: 3.5, delay: 0.2},
+  {left: 45, top: 55, duration: 4.2, delay: 1.1},
+  {left: 65, top: 25, duration: 3.8, delay: 0.7},
+  {left: 35, top: 70, duration: 4.5, delay: 1.5},
+  {left: 75, top: 45, duration: 3.2, delay: 0.4},
+  {left: 55, top: 35, duration: 4.0, delay: 1.8},
+  {left: 28, top: 60, duration: 3.6, delay: 0.9},
+  {left: 70, top: 65, duration: 4.3, delay: 1.3},
+  {left: 40, top: 40, duration: 3.4, delay: 0.6},
+  {left: 60, top: 75, duration: 4.1, delay: 1.0},
+  {left: 50, top: 28, duration: 3.9, delay: 1.6},
+  {left: 30, top: 50, duration: 4.4, delay: 0.3},
+]
 
 export default function GalleryTeaser() {
   return (
@@ -14,13 +30,13 @@ export default function GalleryTeaser() {
       {/* Decorative particles leading to button */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Floating particles */}
-        {[...Array(12)].map((_, i) => (
+        {particles.map((particle, i) => (
           <motion.div
             key={i}
             className="absolute h-1 w-1 rounded-full bg-white/30"
             style={{
-              left: `${20 + Math.random() * 60}%`,
-              top: `${20 + Math.random() * 60}%`,
+              left: `${particle.left}%`,
+              top: `${particle.top}%`,
             }}
             animate={{
               y: [0, -20, 0],
@@ -28,9 +44,9 @@ export default function GalleryTeaser() {
               scale: [1, 1.5, 1],
             }}
             transition={{
-              duration: 3 + Math.random() * 2,
+              duration: particle.duration,
               repeat: Infinity,
-              delay: Math.random() * 2,
+              delay: particle.delay,
               ease: 'easeInOut',
             }}
           />
@@ -49,7 +65,7 @@ export default function GalleryTeaser() {
       </motion.p>
 
       {/* Main button with rotating broken circle */}
-      <Link href="/gallery" className="group relative">
+      <QueryLink href="/gallery" className="group relative">
         {/* Rotating broken circle border */}
         <motion.div
           className="absolute inset-0"
@@ -120,7 +136,7 @@ export default function GalleryTeaser() {
             View Photos →
           </motion.span>
         </motion.div>
-      </Link>
+      </QueryLink>
 
       {/* Subtle pulse effect behind button */}
       <motion.div

@@ -25,7 +25,7 @@ export default function RSVPMobile() {
     >
       <div className={cn('relative z-10 mx-6 flex flex-col gap-4', 'md:gap-6')}>
         <motion.div
-          className="w-full rounded-lg bg-white/20 px-6 py-4 backdrop-blur-sm"
+          className="w-full rounded-xl border bg-white/20 px-6 py-4 shadow-sm backdrop-blur-sm"
           initial={{opacity: 0, y: -30}}
           whileInView={{opacity: 1, y: 0}}
           viewport={{once: true, amount: 0.3}}

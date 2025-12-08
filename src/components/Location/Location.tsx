@@ -1,12 +1,12 @@
 'use client'
 
-import alexBrush from '@fonts/alexBrush'
 import Image from 'next/image'
 import {motion} from 'motion/react'
+import event from '../../data/event'
 
 /**
  * Location section displaying wedding date/time and venue information.
- * Features two stacked articles with background images and scroll animations.
+ * Features date header with ceremony and reception details, divided by thin lines.
  *
  * @component
  * @example
@@ -16,76 +16,89 @@ import {motion} from 'motion/react'
  */
 export default function Location() {
   return (
-    <section className="flex min-h-screen flex-col">
-      {/* When Article */}
-      <article className="relative flex h-[50vh] flex-col items-center justify-center">
-        <Image
-          src="/location/when.webp"
-          alt="When - Wedding date and time"
-          fill
-          className="object-cover object-bottom"
+    <section className="relative flex min-h-screen flex-col items-center justify-center">
+      <Image
+        src="/location/when.webp"
+        alt="Wedding location background"
+        fill
+        className="object-cover object-bottom"
+      />
+      <div className="absolute inset-0 bg-black/50" />
+
+      <div className="relative z-10 flex w-full max-w-md flex-col gap-6 px-8 text-white">
+        {/* Date Header */}
+        <motion.h2
+          className="text-4xl"
+          initial={{opacity: 0, y: -30}}
+          whileInView={{opacity: 1, y: 0}}
+          viewport={{once: true, amount: 0.3}}
+          transition={{duration: 0.8, ease: 'easeOut'}}
+        >
+          {event.date}
+        </motion.h2>
+
+        {/* Divider */}
+        <motion.div
+          className="w-full border-t border-white/40"
+          initial={{opacity: 0, scaleX: 0}}
+          whileInView={{opacity: 1, scaleX: 1}}
+          viewport={{once: true, amount: 0.3}}
+          transition={{duration: 0.6, ease: 'easeOut', delay: 0.2}}
         />
-        <div className="absolute inset-0 bg-black/40" />
 
-        <div className="relative z-10 flex flex-col items-center gap-4 text-white">
-          <motion.h2
-            className={`${alexBrush.className} text-5xl`}
-            initial={{opacity: 0, y: -30}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.3}}
-            transition={{duration: 0.8, ease: 'easeOut'}}
+        {/* Ceremony Article */}
+        <motion.article
+          className="flex flex-col gap-2"
+          initial={{opacity: 0, y: 20}}
+          whileInView={{opacity: 1, y: 0}}
+          viewport={{once: true, amount: 0.3}}
+          transition={{duration: 0.8, ease: 'easeOut', delay: 0.3}}
+        >
+          <h3 className="text-lg font-semibold">{event.ceremony.name}</h3>
+          <p className="text-white/80">{event.ceremony.time}</p>
+          <p className="text-white/80">{event.ceremony.locationName}</p>
+          <p className="text-sm text-white/60">{event.ceremony.address}</p>
+          <a
+            href={event.ceremony.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex w-fit items-center gap-1 rounded border border-white/40 px-3 py-1 text-xs font-medium tracking-wider text-white/80 uppercase transition-colors hover:border-white hover:text-white"
           >
-            When
-          </motion.h2>
+            Maps
+          </a>
+        </motion.article>
 
-          <motion.div
-            className="flex flex-col items-center gap-2 text-center"
-            initial={{opacity: 0, y: 30}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.3}}
-            transition={{duration: 0.8, ease: 'easeOut', delay: 0.2}}
-          >
-            <p className="text-xl font-semibold">Saturday, November 29th, 2025</p>
-            <p className="text-lg">Ceremony begins at 11:00 AM</p>
-            <p className="text-sm">Please arrive at 10:45 AM</p>
-          </motion.div>
-        </div>
-      </article>
-
-      {/* Where Article */}
-      <article className="relative flex h-[50vh] flex-col items-center justify-center bg-emerald-950">
-        <Image
-          src="/location/where.webp"
-          alt="Where - Wedding venue location"
-          fill
-          className="object-cover object-bottom"
+        {/* Divider */}
+        <motion.div
+          className="w-full border-t border-white/40"
+          initial={{opacity: 0, scaleX: 0}}
+          whileInView={{opacity: 1, scaleX: 1}}
+          viewport={{once: true, amount: 0.3}}
+          transition={{duration: 0.6, ease: 'easeOut', delay: 0.5}}
         />
-        <div className="absolute inset-0 bg-black/40" />
 
-        <div className="relative z-10 flex flex-col items-center gap-4 text-white">
-          <motion.h2
-            className={`${alexBrush.className} text-5xl`}
-            initial={{opacity: 0, y: -30}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.3}}
-            transition={{duration: 0.8, ease: 'easeOut'}}
+        {/* Reception Article */}
+        <motion.article
+          className="flex flex-col gap-2"
+          initial={{opacity: 0, y: 20}}
+          whileInView={{opacity: 1, y: 0}}
+          viewport={{once: true, amount: 0.3}}
+          transition={{duration: 0.8, ease: 'easeOut', delay: 0.6}}
+        >
+          <h3 className="text-lg font-semibold">{event.reception.name}</h3>
+          <p className="text-white/80">{event.reception.time}</p>
+          <p className="text-white/80">{event.reception.locationName}</p>
+          <p className="text-sm text-white/60">{event.reception.address}</p>
+          <a
+            href={event.reception.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex w-fit items-center gap-1 rounded border border-white/40 px-3 py-1 text-xs font-medium tracking-wider text-white/80 uppercase transition-colors hover:border-white hover:text-white"
           >
-            Where
-          </motion.h2>
-
-          <motion.div
-            className="flex flex-col items-center gap-2 text-center"
-            initial={{opacity: 0, y: 30}}
-            whileInView={{opacity: 1, y: 0}}
-            viewport={{once: true, amount: 0.3}}
-            transition={{duration: 0.8, ease: 'easeOut', delay: 0.2}}
-          >
-            <p className="text-xl font-semibold">Pyrmont Wedding Registry</p>
-            <p className="text-lg">Wharf 10, 52 Pirrama Road</p>
-            <p className="text-sm">Pyrmont, NSW 2009</p>
-          </motion.div>
-        </div>
-      </article>
+            Maps
+          </a>
+        </motion.article>
+      </div>
     </section>
   )
 }

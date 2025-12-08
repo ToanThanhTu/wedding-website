@@ -1,6 +1,7 @@
 import {Resend} from 'resend'
 import {NextResponse} from 'next/server'
 import RSVPEmail from '@emails/RSVPEmail'
+import {appendRSVP} from '@components/lib/googleSheets'
 
 /** Resend API client instance */
 const resend = new Resend(process.env.RESEND_API_KEY)
@@ -8,7 +9,7 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 /**
  * POST /api/rsvp - Handle RSVP form submissions
  *
- * Validates form data and sends email notification via Resend.
+ * Validates form data, sends email notification via Resend, and saves to Google Sheets.
  *
  * @param request - Request object containing RSVP form data
  * @returns JSON response with success/error status
@@ -19,7 +20,7 @@ const resend = new Resend(process.env.RESEND_API_KEY)
  *   method: 'POST',
  *   headers: { 'Content-Type': 'application/json' },
  *   body: JSON.stringify({
- *     name: 'John Doe',
+ *     fullName: 'John Doe',
  *     attending: 'yes',
  *     guests: 2,
  *     notes: 'Dietary requirements...'
@@ -30,28 +31,47 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const {name, guests, attending, notes} = body
+    const {fullName, guests, attending, notes} = body
 
     // Validate required fields
-    if (!name || !attending) {
+    if (!fullName || !attending) {
       return NextResponse.json({error: 'Missing required fields'}, {status: 400})
     }
+
+    // Default guests to 1 if not provided
+    const guestCount = guests || 1
 
     // Send email using Resend
     const {data, error} = await resend.emails.send({
       from: 'RSVP <onboarding@resend.dev>', // Replace with your verified domain
       to: [process.env.WEDDING_EMAIL || 'your-email@example.com'], // Your email
-      subject: `RSVP: ${name} - ${attending === 'yes' ? 'Attending' : 'Not Attending'}`,
-      react: RSVPEmail({name, guests, attending, notes}),
+      subject: `RSVP: ${fullName} - ${attending === 'yes' ? 'Attending' : 'Not Attending'}`,
+      react: RSVPEmail({name: fullName, guests: guestCount, attending, notes}),
     })
 
     if (error) {
+      // eslint-disable-next-line no-console
       console.error('Resend error:', error)
       return NextResponse.json({error: 'Failed to send email'}, {status: 500})
     }
 
+    // Save to Google Sheets
+    try {
+      await appendRSVP({
+        fullName,
+        guestCount,
+        isAttending: attending === 'yes',
+        notesOrWishes: notes || '',
+      })
+    } catch (sheetError) {
+      // eslint-disable-next-line no-console
+      console.error('Google Sheets error:', sheetError)
+      // Don't fail the request if Google Sheets fails - email was sent successfully
+    }
+
     return NextResponse.json({success: true, data}, {status: 200})
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error('API error:', error)
     return NextResponse.json({error: 'Internal server error'}, {status: 500})
   }

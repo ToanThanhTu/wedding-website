@@ -6,6 +6,8 @@ import FlareIcon from '@mui/icons-material/Flare'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import {motion} from 'motion/react'
 import {cn} from '@components/lib/utils'
+import QueryLink from '@components/ui/QueryLink'
+import {useSearchParams} from 'next/navigation'
 
 /**
  * Hero banner section with couple's names and wedding details.
@@ -18,12 +20,16 @@ import {cn} from '@components/lib/utils'
  * ```
  */
 export default function Banner() {
+  const searchParams = useSearchParams()
+  const guestName = searchParams.get('guest') || 'Honored Guest'
+
   return (
     <section className="relative flex h-screen flex-col items-center justify-center">
       <Image
         src="/banner/main_mobile.webp"
         alt="Wedding backdrop"
         fill
+        sizes="(min-width: 1024px) 0vw, 100vw"
         className={cn('object-cover object-left', 'lg:hidden')}
         priority
       />
@@ -31,6 +37,7 @@ export default function Banner() {
         src="/banner/main_desktop.webp"
         alt="Wedding backdrop"
         fill
+        sizes="(min-width: 1024px) 100vw, 0vw"
         className={cn('hidden object-cover object-left', 'lg:block')}
         priority
       />
@@ -56,7 +63,7 @@ export default function Banner() {
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.8, ease: 'easeOut', delay: 0.4}}
         >
-          Thanh Toan & Catharine
+          Thanh Toàn & Catharine
         </motion.h1>
 
         <div className="flex items-center justify-center gap-4">
@@ -91,18 +98,32 @@ export default function Banner() {
         >
           29th December 2025
         </motion.p>
+
+        <motion.div
+          className="mt-8 flex flex-col items-center gap-1"
+          initial={{opacity: 0, y: 30}}
+          animate={{opacity: 1, y: 0}}
+          transition={{duration: 0.8, ease: 'easeOut', delay: 1.0}}
+        >
+          <p className="text-center text-sm tracking-wider text-white/80 uppercase">Dear</p>
+          <p className={cn('text-center text-2xl text-white', 'md:text-4xl')}>{guestName}</p>
+        </motion.div>
       </div>
 
-      <motion.a
-        href="#about-us"
-        className="absolute bottom-16 z-10 flex flex-col items-center text-white transition-opacity hover:opacity-70"
+      <motion.div
+        className="absolute bottom-16 z-10"
         initial={{opacity: 0, y: -20}}
         animate={{opacity: 1, y: 0}}
-        transition={{duration: 0.8, ease: 'easeOut', delay: 1.0}}
+        transition={{duration: 0.8, ease: 'easeOut', delay: 1.2}}
       >
-        <span className="mb-1 text-sm tracking-wider uppercase">Join us</span>
-        <KeyboardArrowDownIcon fontSize="large" />
-      </motion.a>
+        <QueryLink
+          href="/#about-us"
+          className="flex flex-col items-center text-white transition-opacity hover:opacity-70"
+        >
+          <span className="mb-1 text-sm tracking-wider uppercase">Join us</span>
+          <KeyboardArrowDownIcon fontSize="large" />
+        </QueryLink>
+      </motion.div>
     </section>
   )
 }

@@ -39,13 +39,13 @@ const viewportConfig = {
 
 export default function RSVPDesktop() {
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center gap-16 bg-[url('/rsvp/leaves-background-home.webp')] bg-cover bg-center bg-no-repeat py-28">
+    <section className="relative flex min-h-screen flex-col items-center justify-center gap-16 py-28">
       <div className={cn('flex max-w-4xl gap-6', 'xl:max-w-5xl', '2xl:max-w-6xl')}>
         {/* Left side */}
         <div className="flex flex-2 flex-col gap-6">
           {/* Header - slides down from top */}
           <motion.div
-            className="w-full rounded-lg bg-white/20 px-6 py-4 backdrop-blur-sm"
+            className="w-full rounded-xl border bg-white/20 px-6 py-4 shadow-sm backdrop-blur-sm"
             initial={slideFromDirection('up', 30).initial}
             whileInView={slideFromDirection('up', 30).animate}
             viewport={viewportConfig}

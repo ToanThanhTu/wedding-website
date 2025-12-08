@@ -1,6 +1,6 @@
 import type {Metadata} from 'next'
 import './globals.css'
-import {ReactNode} from 'react'
+import {ReactNode, Suspense} from 'react'
 import {Header} from '@components/Header'
 import baskervville from '@fonts/baskervville'
 
@@ -17,7 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${baskervville.className} antialiased`}>
-        <Header />
+        <Suspense>
+          <Header />
+        </Suspense>
         {children}
       </body>
     </html>

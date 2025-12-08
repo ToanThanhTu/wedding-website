@@ -1,7 +1,7 @@
 'use client'
 
 import alexBrush from '@fonts/alexBrush'
-import Link from 'next/link'
+import QueryLink from '@components/ui/QueryLink'
 import FlareIcon from '@mui/icons-material/Flare'
 import {motion} from 'motion/react'
 import {cn} from '@components/lib/utils'
@@ -65,17 +65,17 @@ export default function Footer() {
           transition={{duration: 0.8, ease: 'easeOut', delay: 0.6}}
         >
           {pathname === '/gallery' ? (
-            <Link
-              href="/gallery"
+            <QueryLink
+              href="/"
               className={cn(
                 'text-sm underline decoration-white/50 underline-offset-4 transition-colors hover:text-white/70',
                 'md:text-base',
               )}
             >
               Back to Invitation
-            </Link>
+            </QueryLink>
           ) : (
-            <Link
+            <QueryLink
               href="/gallery"
               className={cn(
                 'text-sm underline decoration-white/50 underline-offset-4 transition-colors hover:text-white/70',
@@ -83,7 +83,7 @@ export default function Footer() {
               )}
             >
               View Our Gallery
-            </Link>
+            </QueryLink>
           )}
         </motion.div>
 

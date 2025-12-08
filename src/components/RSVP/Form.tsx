@@ -1,6 +1,7 @@
 'use client'
 
 import {useState} from 'react'
+import {useSearchParams} from 'next/navigation'
 import * as z from 'zod'
 import {zodResolver} from '@hookform/resolvers/zod'
 import {Controller, useForm} from 'react-hook-form'
@@ -17,10 +18,11 @@ import {cn} from '@components/lib/utils'
 import {Button} from '@components/ui/button'
 import {FloatingInput} from '@components/ui/floating-input'
 import {FloatingTextarea} from '@components/ui/floating-textarea'
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline'
+import SentimentDissatisfiedIcon from '@mui/icons-material/SentimentDissatisfied'
 
 /** RSVP form validation schema */
 const formSchema = z.object({
-  name: z.string().min(1, 'Please enter your name'),
   guests: z.string().optional(),
   attending: z.enum(['yes', 'no'], {
     error: 'Please select an option',
@@ -30,7 +32,7 @@ const formSchema = z.object({
 
 /**
  * RSVP form component with validation and API submission.
- * Collects guest name, attendance status, number of guests, and optional notes.
+ * Collects attendance status, number of guests, and optional notes.
  * Sends data to `/api/rsvp` endpoint and displays success/error feedback.
  *
  * @component
@@ -40,13 +42,17 @@ const formSchema = z.object({
  * ```
  */
 export default function RSVPForm() {
+  const searchParams = useSearchParams()
+  const fullName = searchParams.get('guest') || 'Honored Guest'
+
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+  const [submittedAttending, setSubmittedAttending] = useState<'yes' | 'no' | null>(null)
+  const [submittedWishes, setSubmittedWishes] = useState(false)
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
       guests: '',
       attending: 'no',
       notes: '',
@@ -60,8 +66,10 @@ export default function RSVPForm() {
     try {
       // Convert guests string to number for API
       const submitData = {
-        ...data,
-        guests: data.guests ? parseInt(data.guests, 10) : 0,
+        fullName,
+        guests: data.guests ? parseInt(data.guests, 10) : 1,
+        attending: data.attending,
+        notes: data.notes,
       }
 
       const response = await fetch('/api/rsvp', {
@@ -76,26 +84,70 @@ export default function RSVPForm() {
         throw new Error('Failed to submit RSVP')
       }
 
+      setSubmittedAttending(data.attending)
+      setSubmittedWishes(!!data.notes?.trim())
       setSubmitStatus('success')
-      form.reset()
 
-      // Scroll to gallery teaser section after short delay
+      // Scroll to gallery teaser section after 3 seconds
       setTimeout(() => {
         const gallerySection = document.querySelector('#gallery-teaser')
         if (gallerySection) {
           gallerySection.scrollIntoView({behavior: 'smooth'})
         }
-      }, 1500)
-
-      // Reset success message after 5 seconds
-      setTimeout(() => {
-        setSubmitStatus('idle')
-      }, 5000)
+      }, 3000)
     } catch {
       setSubmitStatus('error')
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  // Success state - show different message based on attendance
+  if (submitStatus === 'success') {
+    return (
+      <Card className="mx-auto w-full max-w-[440px] bg-white/20 backdrop-blur-sm">
+        <CardContent className="flex flex-col items-center gap-4 py-12">
+          {submittedAttending === 'yes' ? (
+            <>
+              <CheckCircleOutlineIcon className="text-emerald-400" sx={{fontSize: 64}} />
+              <h3 className="text-center text-2xl font-semibold text-white">
+                We Can&apos;t Wait to See You!
+              </h3>
+              <p className="text-center text-white/80">
+                Thank you for confirming your attendance. We&apos;re so excited to celebrate with
+                you!
+              </p>
+            </>
+          ) : (
+            <>
+              <SentimentDissatisfiedIcon className="text-white/60" sx={{fontSize: 64}} />
+              <h3 className="text-center text-2xl font-semibold text-white">
+                We&apos;ll Miss You!
+              </h3>
+              <p className="text-center text-white/80">
+                Thank you for letting us know. We&apos;re sorry you can&apos;t make it, but we
+                appreciate you taking the time to respond.
+              </p>
+            </>
+          )}
+          {submittedWishes && (
+            <p className="text-center text-sm text-white/70 italic">Thank you for your wishes!</p>
+          )}
+          <Button
+            variant="outline"
+            className="mt-4"
+            onClick={() => {
+              setSubmitStatus('idle')
+              setSubmittedAttending(null)
+              setSubmittedWishes(false)
+              form.reset()
+            }}
+          >
+            Submit Another Response
+          </Button>
+        </CardContent>
+      </Card>
+    )
   }
 
   return (
@@ -110,22 +162,6 @@ export default function RSVPForm() {
         <form id="rsvp-form" onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
             <Controller
-              name="name"
-              control={form.control}
-              render={({field, fieldState}) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FloatingInput
-                    {...field}
-                    id="form-name"
-                    label="Full Name"
-                    aria-invalid={fieldState.invalid}
-                  />
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                </Field>
-              )}
-            />
-
-            <Controller
               name="guests"
               control={form.control}
               render={({field, fieldState}) => (
@@ -134,7 +170,7 @@ export default function RSVPForm() {
                     {...field}
                     id="form-guests"
                     type="number"
-                    label="No. of Guests"
+                    label="No. of Guests, including yourself"
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -200,11 +236,6 @@ export default function RSVPForm() {
       </CardContent>
       <CardFooter>
         <div className="flex w-full flex-col gap-4">
-          {submitStatus === 'success' && (
-            <p className="text-center text-sm text-green-600">
-              Thank you! Your RSVP has been sent successfully.
-            </p>
-          )}
           {submitStatus === 'error' && (
             <p className="text-center text-sm text-red-600">
               Sorry, there was an error submitting your RSVP. Please try again.

@@ -1,9 +1,9 @@
 const aboutUsData = {
   groom: {
-    name: 'Tu Thanh Toan',
+    name: 'Từ Thanh Toàn',
     role: 'The Groom',
     imageUrl: '/about-us/groom.webp',
-    parents: 'Tu Van Liem & Ho Thi Le',
+    parents: 'Từ Văn Liêm & Hồ Thị Lê',
     instagramUrl: 'TrevorTu3005',
   },
   bride: {
