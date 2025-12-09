@@ -18,7 +18,7 @@ export default function Location() {
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center">
       <Image
-        src="/location/when.webp"
+        src="/location/location-background.webp"
         alt="Wedding location background"
         fill
         className="object-cover object-bottom"

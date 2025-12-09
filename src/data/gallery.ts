@@ -143,6 +143,36 @@ const gallery = [
     width: 2250,
     height: 1500,
   },
+  {
+    src: '/gallery/gallery-photo-25.jpg',
+    alt: 'Trevor and Catharine gallery photo 25',
+    width: 1500,
+    height: 2250,
+  },
+  {
+    src: '/gallery/gallery-photo-26.jpg',
+    alt: 'Trevor and Catharine gallery photo 26',
+    width: 2250,
+    height: 1500,
+  },
+  {
+    src: '/gallery/gallery-photo-27.jpg',
+    alt: 'Trevor and Catharine gallery photo 27',
+    width: 2250,
+    height: 1500,
+  },
+  {
+    src: '/gallery/gallery-photo-28.jpg',
+    alt: 'Trevor and Catharine gallery photo 28',
+    width: 2250,
+    height: 1500,
+  },
+  {
+    src: '/gallery/gallery-photo-29.jpg',
+    alt: 'Trevor and Catharine gallery photo 29',
+    width: 1500,
+    height: 2250,
+  },
 ]
 
 export default gallery

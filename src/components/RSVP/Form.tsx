@@ -23,6 +23,7 @@ import SentimentDissatisfiedIcon from '@mui/icons-material/SentimentDissatisfied
 
 /** RSVP form validation schema */
 const formSchema = z.object({
+  fullName: z.string().min(1, 'Please enter your name'),
   guests: z.string().optional(),
   attending: z.enum(['yes', 'no'], {
     error: 'Please select an option',
@@ -35,7 +36,7 @@ const formSchema = z.object({
  */
 function RSVPFormInner() {
   const searchParams = useSearchParams()
-  const fullName = searchParams.get('guest') || 'Honored Guest'
+  const guestFromQuery = searchParams.get('guest') || ''
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
@@ -45,6 +46,7 @@ function RSVPFormInner() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      fullName: guestFromQuery,
       guests: '',
       attending: 'no',
       notes: '',
@@ -58,7 +60,7 @@ function RSVPFormInner() {
     try {
       // Convert guests string to number for API
       const submitData = {
-        fullName,
+        fullName: data.fullName,
         guests: data.guests ? parseInt(data.guests, 10) : 1,
         attending: data.attending,
         notes: data.notes,
@@ -153,6 +155,23 @@ function RSVPFormInner() {
       <CardContent>
         <form id="rsvp-form" onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
+            <Controller
+              name="fullName"
+              control={form.control}
+              render={({field, fieldState}) => (
+                <Field data-invalid={fieldState.invalid}>
+                  <FloatingInput
+                    {...field}
+                    id="form-fullName"
+                    type="text"
+                    label="Full Name"
+                    aria-invalid={fieldState.invalid}
+                  />
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                </Field>
+              )}
+            />
+
             <Controller
               name="guests"
               control={form.control}
@@ -292,6 +311,7 @@ function RSVPFormLoading() {
       </CardHeader>
       <CardContent>
         <div className="animate-pulse space-y-4">
+          <div className="h-12 rounded bg-white/20" />
           <div className="h-12 rounded bg-white/20" />
           <div className="flex gap-2">
             <div className="h-10 flex-1 rounded bg-white/20" />
