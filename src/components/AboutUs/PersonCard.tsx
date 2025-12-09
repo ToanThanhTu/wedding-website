@@ -25,7 +25,7 @@ export default function PersonCard({name, role, imageUrl, parents, instagramUrl}
       )}
     >
       {/* Background Image */}
-      <Image src={imageUrl} alt={name} fill className="object-cover" priority />
+      <Image src={imageUrl} alt={name} fill sizes="100vw" className="object-cover" priority />
 
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/40" />

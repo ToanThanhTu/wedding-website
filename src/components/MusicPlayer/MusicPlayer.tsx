@@ -26,28 +26,48 @@ export default function MusicPlayer({className}: MusicPlayerProps) {
     audio.volume = 0.5
     audioRef.current = audio
 
+    let isCleanedUp = false
+    let interactionHandler: (() => void) | null = null
+
     // Attempt to auto-play
     const playPromise = audio.play()
 
     if (playPromise !== undefined) {
       playPromise
         .then(() => {
-          setIsPlaying(true)
+          if (!isCleanedUp) {
+            setIsPlaying(true)
+          }
         })
         .catch(() => {
           // Auto-play was blocked, wait for user interaction
-          const handleFirstInteraction = () => {
-            audio.play().then(() => {
-              setIsPlaying(true)
-            })
-            document.removeEventListener('click', handleFirstInteraction)
+          interactionHandler = () => {
+            if (!isCleanedUp && audio.src) {
+              audio
+                .play()
+                .then(() => {
+                  if (!isCleanedUp) {
+                    setIsPlaying(true)
+                  }
+                })
+                .catch(() => {
+                  // Ignore errors if audio source is invalid
+                })
+            }
+            if (interactionHandler) {
+              document.removeEventListener('click', interactionHandler)
+            }
           }
-          document.addEventListener('click', handleFirstInteraction)
+          document.addEventListener('click', interactionHandler)
         })
     }
 
     // Cleanup on unmount
     return () => {
+      isCleanedUp = true
+      if (interactionHandler) {
+        document.removeEventListener('click', interactionHandler)
+      }
       audio.pause()
       audio.src = ''
     }

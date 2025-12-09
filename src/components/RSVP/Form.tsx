@@ -262,7 +262,7 @@ export default function RSVPForm() {
             />
           </FieldGroup>
         </CardContent>
-        <CardFooter>
+        <CardFooter className="pt-6">
           <div className="flex w-full flex-col gap-4">
             {submitStatus === 'error' && (
               <p className="text-center text-sm text-red-600">
