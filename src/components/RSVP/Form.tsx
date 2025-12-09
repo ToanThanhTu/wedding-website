@@ -1,7 +1,6 @@
 'use client'
 
-import {useState, Suspense} from 'react'
-import {useSearchParams} from 'next/navigation'
+import {useState, useEffect} from 'react'
 import * as z from 'zod'
 import {zodResolver} from '@hookform/resolvers/zod'
 import {Controller, useForm} from 'react-hook-form'
@@ -32,26 +31,45 @@ const formSchema = z.object({
 })
 
 /**
- * Inner form component that uses useSearchParams.
+ * RSVP form component with validation and API submission.
+ * Collects attendance status, number of guests, and optional notes.
+ * Sends data to `/api/rsvp` endpoint and displays success/error feedback.
+ *
+ * @component
+ * @example
+ * ```tsx
+ * <RSVPForm />
+ * ```
  */
-function RSVPFormInner() {
-  const searchParams = useSearchParams()
-  const guestFromQuery = searchParams.get('guest') || ''
-
+export default function RSVPForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
   const [submittedAttending, setSubmittedAttending] = useState<'yes' | 'no' | null>(null)
   const [submittedWishes, setSubmittedWishes] = useState(false)
+  const [guestName, setGuestName] = useState('')
+
+  // Read guest name from URL query parameter
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    setGuestName(params.get('guest') || '')
+  }, [])
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      fullName: guestFromQuery,
+      fullName: guestName,
       guests: '',
       attending: 'no',
       notes: '',
     },
   })
+
+  // Update fullName when guestName loads from URL
+  useEffect(() => {
+    if (guestName) {
+      form.setValue('fullName', guestName)
+    }
+  }, [guestName, form])
 
   async function onSubmit(data: z.infer<typeof formSchema>) {
     setIsSubmitting(true)
@@ -152,8 +170,8 @@ function RSVPFormInner() {
           Please let us know if you will be attending our special day.
         </CardDescription>
       </CardHeader>
-      <CardContent>
-        <form id="rsvp-form" onSubmit={form.handleSubmit(onSubmit)}>
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        <CardContent>
           <FieldGroup>
             <Controller
               name="fullName"
@@ -243,83 +261,31 @@ function RSVPFormInner() {
               )}
             />
           </FieldGroup>
-        </form>
-      </CardContent>
-      <CardFooter>
-        <div className="flex w-full flex-col gap-4">
-          {submitStatus === 'error' && (
-            <p className="text-center text-sm text-red-600">
-              Sorry, there was an error submitting your RSVP. Please try again.
-            </p>
-          )}
+        </CardContent>
+        <CardFooter>
+          <div className="flex w-full flex-col gap-4">
+            {submitStatus === 'error' && (
+              <p className="text-center text-sm text-red-600">
+                Sorry, there was an error submitting your RSVP. Please try again.
+              </p>
+            )}
 
-          <Field orientation="horizontal">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => form.reset()}
-              disabled={isSubmitting}
-            >
-              Clear
-            </Button>
-            <Button
-              type="submit"
-              className="bg-emerald-900"
-              form="rsvp-form"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? 'Submitting...' : 'Submit'}
-            </Button>
-          </Field>
-        </div>
-      </CardFooter>
-    </Card>
-  )
-}
-
-/**
- * RSVP form component with validation and API submission.
- * Collects attendance status, number of guests, and optional notes.
- * Sends data to `/api/rsvp` endpoint and displays success/error feedback.
- * Wrapped in Suspense to support static generation.
- *
- * @component
- * @example
- * ```tsx
- * <RSVPForm />
- * ```
- */
-export default function RSVPForm() {
-  return (
-    <Suspense fallback={<RSVPFormLoading />}>
-      <RSVPFormInner />
-    </Suspense>
-  )
-}
-
-/**
- * Loading skeleton for RSVP form.
- */
-function RSVPFormLoading() {
-  return (
-    <Card className="mx-auto w-full max-w-[440px] bg-white/20 backdrop-blur-sm">
-      <CardHeader>
-        <CardTitle>RSVP</CardTitle>
-        <CardDescription>
-          Please let us know if you will be attending our special day.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="animate-pulse space-y-4">
-          <div className="h-12 rounded bg-white/20" />
-          <div className="h-12 rounded bg-white/20" />
-          <div className="flex gap-2">
-            <div className="h-10 flex-1 rounded bg-white/20" />
-            <div className="h-10 flex-1 rounded bg-white/20" />
+            <Field orientation="horizontal">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => form.reset()}
+                disabled={isSubmitting}
+              >
+                Clear
+              </Button>
+              <Button type="submit" className="bg-emerald-900" disabled={isSubmitting}>
+                {isSubmitting ? 'Submitting...' : 'Submit'}
+              </Button>
+            </Field>
           </div>
-          <div className="h-24 rounded bg-white/20" />
-        </div>
-      </CardContent>
+        </CardFooter>
+      </form>
     </Card>
   )
 }

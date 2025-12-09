@@ -34,10 +34,12 @@ export async function POST(request: Request) {
     const {fullName, guests, attending, notes} = body
 
     // Validate required fields
-    if (!fullName || !attending) {
+    if (!attending) {
       return NextResponse.json({error: 'Missing required fields'}, {status: 400})
     }
 
+    // Default fullName to 'N/A' if not provided
+    const name = fullName || 'N/A'
     // Default guests to 1 if not provided
     const guestCount = guests || 1
 
@@ -45,8 +47,8 @@ export async function POST(request: Request) {
     const {data, error} = await resend.emails.send({
       from: 'RSVP <onboarding@resend.dev>', // Replace with your verified domain
       to: [process.env.WEDDING_EMAIL || 'your-email@example.com'], // Your email
-      subject: `RSVP: ${fullName} - ${attending === 'yes' ? 'Attending' : 'Not Attending'}`,
-      react: RSVPEmail({name: fullName, guests: guestCount, attending, notes}),
+      subject: `RSVP: ${name} - ${attending === 'yes' ? 'Attending' : 'Not Attending'}`,
+      react: RSVPEmail({name, guests: guestCount, attending, notes}),
     })
 
     if (error) {
@@ -58,7 +60,7 @@ export async function POST(request: Request) {
     // Save to Google Sheets
     try {
       await appendRSVP({
-        fullName,
+        fullName: name,
         guestCount,
         isAttending: attending === 'yes',
         notesOrWishes: notes || '',

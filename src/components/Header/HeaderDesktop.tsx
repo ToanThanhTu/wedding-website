@@ -34,7 +34,7 @@ export default function HeaderDesktop() {
         )}
       >
         <QueryLink
-          href="/"
+          href="/#home"
           className={cn(
             'text-center text-white',
             pathname === '/' && 'text-shadow-nav text-white',
@@ -54,7 +54,7 @@ export default function HeaderDesktop() {
             )}
           >
             <li>
-              <QueryLink href="/" className="hover:text-primary transition-colors">
+              <QueryLink href="/#home" className="hover:text-primary transition-colors">
                 Home
               </QueryLink>
             </li>

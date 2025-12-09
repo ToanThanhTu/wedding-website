@@ -39,7 +39,7 @@ export default function HeaderMobile() {
       >
         <div className="flex w-full items-center justify-between px-6">
           {/* Logo */}
-          <QueryLink href="/" className={cn('text-center', textColor)}>
+          <QueryLink href="/#home" className={cn('text-center', textColor)}>
             <div className="text-3xl">T+C</div>
             <div className="text-xs">Toàn & Catharine</div>
           </QueryLink>
