@@ -3,8 +3,8 @@ const event = {
   ceremony: {
     name: 'Tea Ceremony',
     time: '9:00 AM',
-    locationName: 'Family Residence',
-    address: '02 Cô Bắc St, Rạch Giá Ward, An Giang Province, Việt Nam',
+    locationName: 'Hòa Giang Restaurant',
+    address: 'Cô Bắc St, Rạch Giá Ward, An Giang Province, Việt Nam',
     mapsUrl: 'https://maps.app.goo.gl/LbkiPiCmzrQuX2HA6',
   },
   reception: {
