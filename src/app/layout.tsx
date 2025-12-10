@@ -5,8 +5,9 @@ import {Header} from '@components/Header'
 import baskervville from '@fonts/baskervville'
 
 export const metadata: Metadata = {
-  title: 'Trevor and Catharine Wedding Ceremony',
-  description: 'Trevor and Catharine Wedding Ceremony in Sydney, 29th November 2025',
+  title: 'Toàn and Catharine Wedding Invitation',
+  description:
+    'Toàn and Catharine Wedding Ceremony and Party in Rạch Giá, Việt Nam, 29th December 2025',
 }
 
 export default function RootLayout({
