@@ -7,6 +7,10 @@ interface FloatingInputProps extends React.ComponentProps<'input'> {
   label: string
 }
 
+/**
+ * Input with floating label that animates on focus/value.
+ * Uses `text-gray-700` for label contrast on light backgrounds.
+ */
 const FloatingInput = React.forwardRef<HTMLInputElement, FloatingInputProps>(
   ({className, label, id, value, onFocus, onBlur, onChange, ...props}, ref) => {
     const [isFocused, setIsFocused] = React.useState(false)

@@ -7,6 +7,10 @@ interface FloatingTextareaProps extends React.ComponentProps<'textarea'> {
   label: string
 }
 
+/**
+ * Textarea with floating label that animates on focus/value.
+ * Uses `text-gray-700` for label contrast on light backgrounds.
+ */
 const FloatingTextarea = React.forwardRef<HTMLTextAreaElement, FloatingTextareaProps>(
   ({className, label, id, value, onFocus, onBlur, onChange, ...props}, ref) => {
     const [isFocused, setIsFocused] = React.useState(false)

@@ -31,15 +31,9 @@ const formSchema = z.object({
 })
 
 /**
- * RSVP form component with validation and API submission.
- * Collects attendance status, number of guests, and optional notes.
- * Sends data to `/api/rsvp` endpoint and displays success/error feedback.
- *
- * @component
- * @example
- * ```tsx
- * <RSVPForm />
- * ```
+ * RSVP form with glassmorphism styling (`bg-white/30 backdrop-blur-xl`).
+ * Features toggle buttons with ring highlight for selected state.
+ * Submits to `/api/rsvp` and shows success/error feedback.
  */
 export default function RSVPForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
