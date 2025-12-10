@@ -51,7 +51,9 @@ export default function RSVPDesktop() {
             viewport={viewportConfig}
             transition={createTransition(0)}
           >
-            <h2 className={`${alexBrush.className} text-5xl`}>Celebrate Our Special Day</h2>
+            <h2 className={`${alexBrush.className} text-secondary text-5xl`}>
+              Celebrate Our Special Day
+            </h2>
           </motion.div>
 
           <div className="flex gap-6">

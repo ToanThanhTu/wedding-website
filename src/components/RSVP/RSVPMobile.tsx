@@ -31,7 +31,7 @@ export default function RSVPMobile() {
           viewport={{once: true, amount: 0.3}}
           transition={{duration: 0.8, ease: 'easeOut'}}
         >
-          <h2 className={cn(alexBrush.className, 'text-2xl', 'md:text-3xl')}>
+          <h2 className={cn(alexBrush.className, 'text-secondary text-2xl', 'md:text-3xl')}>
             Celebrate Our Special Day
           </h2>
         </motion.div>

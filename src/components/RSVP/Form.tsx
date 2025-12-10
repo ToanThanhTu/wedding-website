@@ -117,7 +117,7 @@ export default function RSVPForm() {
   // Success state - show different message based on attendance
   if (submitStatus === 'success') {
     return (
-      <Card className="mx-auto w-full max-w-[440px] bg-white/20 backdrop-blur-sm">
+      <Card className="mx-auto w-full max-w-[440px] bg-white/30 backdrop-blur-xl">
         <CardContent className="flex flex-col items-center gap-4 py-12">
           {submittedAttending === 'yes' ? (
             <>
@@ -163,10 +163,10 @@ export default function RSVPForm() {
   }
 
   return (
-    <Card className="mx-auto w-full max-w-[440px] bg-white/20 backdrop-blur-sm">
+    <Card className="mx-auto w-full max-w-[440px] bg-white/30 backdrop-blur-xl">
       <CardHeader>
-        <CardTitle>RSVP</CardTitle>
-        <CardDescription>
+        <CardTitle className="text-white">RSVP</CardTitle>
+        <CardDescription className="text-white/80">
           Please let us know if you will be attending our special day.
         </CardDescription>
       </CardHeader>
@@ -212,15 +212,15 @@ export default function RSVPForm() {
               control={form.control}
               render={({field, fieldState}) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <div className="flex gap-2">
+                  <div className="flex gap-3">
                     <Button
                       type="button"
                       variant="outline"
                       className={cn(
-                        'flex-1 transition-colors',
+                        'flex-1 transition-all duration-200',
                         field.value === 'yes'
-                          ? 'bg-emerald-900 text-white hover:bg-emerald-800'
-                          : 'bg-white text-black hover:bg-gray-100',
+                          ? 'scale-[1.02] border-white bg-emerald-700 text-white shadow-lg ring-2 ring-white hover:bg-emerald-600'
+                          : 'border-gray-300 bg-white/80 text-gray-700 hover:border-gray-400 hover:bg-white',
                       )}
                       onClick={() => field.onChange('yes')}
                     >
@@ -230,10 +230,10 @@ export default function RSVPForm() {
                       type="button"
                       variant="outline"
                       className={cn(
-                        'flex-1 transition-colors',
+                        'flex-1 transition-all duration-200',
                         field.value === 'no'
-                          ? 'bg-emerald-900 text-white hover:bg-emerald-800'
-                          : 'bg-white text-black hover:bg-gray-100',
+                          ? 'scale-[1.02] border-white bg-emerald-700 text-white shadow-lg ring-2 ring-white hover:bg-emerald-600'
+                          : 'border-gray-300 bg-white/80 text-gray-700 hover:border-gray-400 hover:bg-white',
                       )}
                       onClick={() => field.onChange('no')}
                     >

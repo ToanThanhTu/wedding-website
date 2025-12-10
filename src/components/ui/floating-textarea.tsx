@@ -43,7 +43,7 @@ const FloatingTextarea = React.forwardRef<HTMLTextAreaElement, FloatingTextareaP
         <label
           htmlFor={id}
           className={cn(
-            'pointer-events-none absolute left-3 text-gray-500 transition-all duration-200',
+            'pointer-events-none absolute left-3 text-gray-700 transition-all duration-200',
             isFloating ? 'top-2 text-xs' : 'top-4 text-base',
           )}
         >

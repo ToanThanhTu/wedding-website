@@ -22,7 +22,7 @@ export default function RSVPBackground({children}: RSVPBackgroundProps) {
           fill
           className="object-cover blur-xs"
         />
-        <div className="absolute inset-0 bg-black/10" />
+        <div className="absolute inset-0 bg-black/30" />
       </div>
 
       {/* Content */}
